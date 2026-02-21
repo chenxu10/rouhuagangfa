@@ -1,11 +1,10 @@
 from bs4 import BeautifulSoup
 
 COMMODITY_ETFS = [
-    "GLD", "IAU", "SLV", "PPLT", "PALL",
-    "USO", "BNO", "UNG", "UGA",
-    "DBA", "DBC", "GSG", "PDBC", "COMT",
-    "CPER", "JJC", "WEAT", "CORN", "SOYB",
-    "GDX", "GDXJ", "SIL",
+    "GLD", "IAU", "SLV", "USO", "BNO", "UNG", "UGA",
+    "DBA", "DBC", "GSG", "PDBC", "COMT", "SPY",
+    "CPER", "WEAT", "CORN", "SOYB",
+    "GDX", "GDXJ", "SIL", "CQQQ", "QQQ","BRK-B","PDD"
 ]
 
 

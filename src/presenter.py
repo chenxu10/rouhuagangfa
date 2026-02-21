@@ -11,6 +11,10 @@ def _fmt_float(value: float) -> str:
     return f"{value:.4f}"
 
 
+def present_no_signals() -> str:
+    return "No open gap larger than its own 1-std — not worth too much attention today."
+
+
 def present_results(results: list[StatsResult]) -> str:
     """Format a list of StatsResults into a readable ranked table."""
     if not results:

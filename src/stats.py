@@ -52,6 +52,13 @@ def compute_stats(ticker: str, df: pd.DataFrame) -> StatsResult:
     )
 
 
+def gap_exceeds_one_std(result: StatsResult) -> bool:
+    """True when today's open gap is larger than the ticker's own 1-std daily move."""
+    if result.open_gap is None:
+        return False
+    return abs(result.open_gap) > result.std_daily_change
+
+
 def rank_by_volatility(results: list[StatsResult], n: int = 5) -> list[StatsResult]:
     """Return top N results sorted by volatility descending."""
     sorted_results = sorted(results, key=lambda r: r.volatility, reverse=True)

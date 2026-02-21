@@ -1,4 +1,4 @@
-from src.presenter import present_results
+from src.presenter import present_results, present_no_signals
 from src.stats import StatsResult
 
 
@@ -54,3 +54,12 @@ class TestPresentResults:
     def test_output_has_rank_column(self):
         output = present_results(_make_results())
         assert "#" in output or "Rank" in output
+
+
+class TestPresentNoSignals:
+    def test_returns_string(self):
+        assert isinstance(present_no_signals(), str)
+
+    def test_conveys_no_signal(self):
+        msg = present_no_signals()
+        assert "1-std" in msg or "1std" in msg or "no open gap" in msg.lower()

@@ -7,6 +7,7 @@ from src.stats import (
     compute_open_gap,
     compute_stats,
     rank_by_volatility,
+    gap_exceeds_one_std,
     StatsResult,
 )
 
@@ -177,3 +178,25 @@ class TestRankByVolatility:
     def test_empty_list(self):
         top = rank_by_volatility([], n=5)
         assert top == []
+
+
+# --- gap_exceeds_one_std ---
+
+class TestGapExceedsOneStd:
+    def _result(self, open_gap, std):
+        return StatsResult("T", open_gap, 0.0, std, 0.0, 3.0, std, None)
+
+    def test_none_gap_returns_false(self):
+        assert gap_exceeds_one_std(self._result(None, 0.02)) is False
+
+    def test_gap_below_std_returns_false(self):
+        assert gap_exceeds_one_std(self._result(0.01, 0.02)) is False
+
+    def test_gap_equal_to_std_returns_false(self):
+        assert gap_exceeds_one_std(self._result(0.02, 0.02)) is False
+
+    def test_gap_above_std_returns_true(self):
+        assert gap_exceeds_one_std(self._result(0.03, 0.02)) is True
+
+    def test_negative_gap_above_std_in_abs_returns_true(self):
+        assert gap_exceeds_one_std(self._result(-0.03, 0.02)) is True
