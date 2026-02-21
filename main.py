@@ -1,6 +1,6 @@
 from src.fetcher import get_commodity_etfs
 from src.price import fetch_multiple
-from src.stats import compute_stats, rank_by_volatility, gap_exceeds_one_std
+from src.stats import compute_stats, rank_by_volatility, gap_exceeds_n_std
 from src.presenter import present_results, present_no_signals
 
 TOP_N = 5
@@ -24,7 +24,7 @@ def main():
         stats = compute_stats(ticker, df)
         all_stats.append(stats)
 
-    signals = list(filter(gap_exceeds_one_std, all_stats))
+    signals = list(filter(gap_exceeds_n_std, all_stats))
     top = rank_by_volatility(signals, n=TOP_N)
     print(f"      {len(signals)}/{len(all_stats)} ETFs with open gap > 1-std")
 
